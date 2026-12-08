@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SystemGuard для организаций — on-premise, аудит парка</title>
+<meta name="description" content="SystemGuard для школ, клиник и предприятий: сервер в периметре, отчёт о базовой защите, паспорт парка машин, пилот за 14 дней.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111827'/><text x='32' y='42' font-size='28' text-anchor='middle' fill='%2322d3ee' font-family='Arial Black'>S</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+  <a class="logo" href="index.html">SYSTEM<b>GUARD</b></a>
+  <nav class="tn">
+    <a href="index.html#features" data-i18n="nav_features">Возможности</a>
+    <a href="downloads.html" data-i18n="nav_download">Скачать</a>
+    <a href="security.html" data-i18n="nav_security">Безопасность</a>
+    <a href="b2g.html" data-i18n="nav_b2g">Организациям</a>
+  </nav>
+  <button class="thr" id="theme" aria-label="theme">◐</button>
+  <button class="lang" id="lang">EN</button>
+</div></header>
+
+<main class="page">
+  <section class="hero hero-sm">
+    <h1><span data-i18n="b2g_h1a">Парк Windows под контролем —</span> <b data-i18n="b2g_h1b">без облака вообще</b></h1>
+    <p class="lead" data-i18n="b2g_lead">Для школ, поликлиник, бухгалтерий и госорганов: сервер управления ставится в ваш периметр (Docker/один exe), данные не покидают сеть, отчётность — из коробки.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="b2g_offer_h">Что получает организация</h2>
+    <ul class="ticks">
+      <li data-i18n="b2g_o1"><b>On-premise-сервер</b> — каталог машин, политики, лицензии Enterprise: на обычном сервере или ПК в сети. Интернет нужен только на активацию.</li>
+      <li data-i18n="b2g_o2"><b>Отчёт о базовой защите</b> (baseline-аудит): антивирус, обновления, контроль учётных записей (UAC), телеметрия — по каждой машине, выгрузка CSV/JSON/PDF для проверок.</li>
+      <li data-i18n="b2g_o3"><b>Паспорт ПК</b> — инвентарная карточка железа и софта для баланса.</li>
+      <li data-i18n="b2g_o4"><b>Прозрачный пульт</b> — удалённая помощь системного администратора с красной плашкой активности и журналом сессий: сотрудник всегда видит, что его машиной управляют.</li>
+      <li data-i18n="b2g_o5"><b>Госязык и локализация</b>: русский, белорусский, английский; импортозамещение TeamViewer/AnyDesk в типовых сценариях.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="b2g_pilot_h">Пилот за 14 дней</h2>
+    <ol class="steps">
+      <li data-i18n="b2g_p1">Заявка (кнопка ниже) — обсуждаем парк и требования, ставим сервер в ваш периметр.</li>
+      <li data-i18n="b2g_p2">20–50 машин на 14 дней: лицензии Enterprise выдаём бесплатно на срок пилота.</li>
+      <li data-i18n="b2g_p3">Совместный итог: baseline-отчёт парка + расчёт стоимости на год (фикс за машины, без подписок на зарубежные облака).</li>
+    </ol>
+    <p style="margin-top:18px">
+      <a class="btn btn-primary" id="req" href="#" data-i18n="b2g_cta">Оставить заявку через Telegram</a>
+    </p>
+    <p class="note" data-i18n="b2g_note">Или письмом: mattrix_solution@t.me · договор — с резидентом ПВТ, закрывающие документы включаем.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="b2g_edu_h">Образовательным учреждениям</h2>
+    <p data-i18n="b2g_edu_p" style="color:var(--muted);font-size:14px">Учебная версия baseline-аудита для кафедр информационной безопасности: студенты аттестуют рабочие места реальным инструментом, отчёт формата «ТЗТИ-подобный» формируется автоматически. Партнёрские программы — по заявке выше (пометка «вуз»).</p>
+  </section>
+</main>
+
+<footer><div class="wrap footin">
+  <span>© 2026 SystemGuard · <a href="https://t.me/mattrix_solution" data-i18n="f_support">поддержка</a></span>
+  <span><a href="privacy.html" data-i18n="f_privacy">Приватность</a> · <a href="eula.html" data-i18n="f_eula">Лицензия (EULA)</a> · <a href="security.html" data-i18n="nav_security">Безопасность</a></span>
+</div></footer>
+
+<script src="app.js"></script>
+<script>
+// Лид без бэкенда: deep-link в Telegram с предзаполненной заявкой.
+(function () {
+  "use strict";
+  function link() {
+    var ru = document.documentElement.lang !== "en";
+    var msg = ru ? "Здравствуйте! Заявка на пилот SystemGuard (on-premise)." : "Hello! Pilot request for SystemGuard (on-premise).";
+    return "https://t.me/mattrix_solution?text=" + encodeURIComponent(msg);
+  }
+  var a = document.getElementById("req");
+  a.href = link();
+  var mo = new MutationObserver(function () { a.href = link(); });
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
+</script>
+</body>
+</html>

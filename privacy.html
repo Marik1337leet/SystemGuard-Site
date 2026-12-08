@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика конфиденциальности — SystemGuard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap topin">\n  <a class="logo" href="index.html">SYSTEM<b>GUARD</b></a>\n  <span class="grow"></span>\n  <button class="thr" id="theme" aria-label="theme">◐</button>\n  <button class="lang" id="lang">EN</button>\n</div></header>\n<main class="legal">
+  <p><a href="index.html">← SystemGuard</a></p>
+  <h1>Политика конфиденциальности</h1>
+  <p class="mono">Редакция от 06.12.2026</p>
+
+  <h2>Что мы НЕ делаем</h2>
+  <ul>
+    <li>Не собираем файлы, переписку, пароли, документы и содержимое экрана пользователя.</li>
+    <li>Не показываем рекламу и не продаём данные третьим лицам.</li>
+    <li>Не включаем удалённый доступ сами: мышь, клавиатура, shell и LAN — только по явному решению пользователя на самом ПК.</li>
+  </ul>
+
+  <h2>Что передаётся на сервер</h2>
+  <ul>
+    <li><b>Активация лицензии:</b> HWID (необратимый хеш идентификатора машины, 32 hex), имя компьютера, версия приложения, префикс ключа. Это нужно, чтобы привязать лицензию к аккаунту и разрешить апгрейд тарифа.</li>
+    <li><b>Покупка:</b> Telegram ID (при оплате через бота), план, статус заказа. Платежные данные обрабатывают Telegram Stars / платёжный провайдер — карта/кошелёк на наши серверы не попадают.</li>
+    <li><b>Live-доступ (по желанию пользователя):</b> кадры экрана и команды проходят через выбранный пользователем туннель (pinggy/localhost.run) или его VPS; разработчик не имеет к ним доступа, если пользователь сам не использует публичный relay.</li>
+  </ul>
+
+  <h2>Локальное хранение</h2>
+  <p>Настройки, лицензия (<code>license.dat</code>), токены и хранилище паролей лежат в <code>%LocalAppData%\SystemGuard</code> и защищены Windows DPAPI (читаются только этим пользователем Windows). Полное удаление приложения и папки данных стирает всё.</p>
+
+  <h2>Журналы</h2>
+  <p>Локальные кольцевые логи (<code>logs/app.log</code>, <code>audit.jsonl</code>) создаются для диагностики и не покидают машину. Удалённые dangerous-действия пишутся в аудит, чтобы пользователь мог разобрать инцидент.</p>
+
+  <h2>Права пользователя</h2>
+  <p>Запрос на удаление данных, вопросы и отзывы: Telegram <a href="https://t.me/mattrix_solution">@mattrix_solution</a> или <a href="mailto:security@mattrixguard.ru">security@mattrixguard.ru</a>. Ответ в течение 10 рабочих дней.</p>
+</main>
+<footer><span>© 2026 SystemGuard</span><span><a href="eula.html">EULA</a></span></footer>
+</body>
+</html>

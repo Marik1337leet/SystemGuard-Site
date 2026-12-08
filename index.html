@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SystemGuard — мониторинг, очистка и Telegram-пульт для Windows</title>
+<meta name="description" content="Локальный контроль Windows: железо под наблюдением, лицензия ECDSA, обновления с проверкой подписи, пульт без облака. Есть бесплатная версия.">
+<meta property="og:title" content="SystemGuard — Windows под локальным контролем">
+<meta property="og:description" content="Мониторинг, очистка и удалённый пульт, который работает без облака и не умеет включать опасные функции за спиной пользователя.">
+<meta property="og:image" content="img/dashboard-dark.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111827'/><text x='32' y='42' font-size='28' text-anchor='middle' fill='%2322d3ee' font-family='Arial Black'>S</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap topin">
+  <a class="logo" href="#top">SYSTEM<b>GUARD</b></a>
+  <nav class="tn">
+    <a href="#features" data-i18n="nav_features">Возможности</a>
+    <a href="#try" data-i18n="nav_try">Попробовать</a>
+    <a href="#screens" data-i18n="nav_screens">Экраны</a>
+    <a href="#pricing" data-i18n="nav_pricing">Цены</a>
+    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    <a href="b2g.html" data-i18n="nav_b2g">Организациям</a>
+  </nav>
+  <button class="thr" id="theme" aria-label="theme">◐</button>
+  <button class="lang" id="lang">EN</button>
+</div></header>
+
+<main class="wrap" id="top">
+
+  <!-- ГЕРОЙ -->
+  <section class="hero">
+    <div>
+      <h1><span data-i18n="hero_h1a">Windows,</span><br><span data-i18n="hero_h1b">который не от тебя скрывает</span></h1>
+      <p class="lede" data-i18n="hero_lede">Мониторинг железа, очистка, лицензия на ECDSA-подписи и удалённый пульт без облака. Всё считается локально; опасные кнопки включаются только руками на самом ПК.</p>
+      <div class="btnrow">
+        <a class="btn" href="https://github.com/Marik1337leet/SystemGuard-Releases/releases/latest" data-i18n="hero_cta1">Скачать для Windows</a>
+        <a class="btn ghost" href="#try" data-i18n="hero_cta2">Поковырять интерфейс →</a>
+      </div>
+      <p class="facts"><span data-i18n="hero_f1">Windows 10 1809+ / 11, x64</span><span data-i18n="hero_f2">бесплатный тариф навсегда</span><span data-i18n="hero_f3">без телеметрии по умолчанию</span></p>
+    </div>
+    <figure class="win rise" style="margin:0">
+      <div class="bar"><i></i><i></i><i></i><span>SystemGuard.exe — v2.2.6</span></div>
+      <img src="img/dashboard-dark.png" alt="Дашборд SystemGuard: CPU, GPU, память и сеть в реальном времени" data-i18n-alt="hero_img_alt">
+    </figure>
+  </section>
+
+  <!-- ЦИФРЫ -->
+  <section class="strip" style="border-top:1px solid var(--line)">
+    <div><b><em>01</em> 400</b><span data-i18n="st_1">автоматических тестов в репозитории</span></div>
+    <div><b><em>02</em> 67</b><span data-i18n="st_2">живых самопроверок при запуске</span></div>
+    <div><b><em>03</em> 16 МБ</b><span data-i18n="st_3">размер установщика</span></div>
+    <div><b><em>04</em> 0</b><span data-i18n="st_4">облачных серверов, обязательных для работы</span></div>
+  </section>
+
+  <!-- ВОЗМОЖНОСТИ -->
+  <section class="sec" id="features">
+    <p class="kicker"><i>01</i> — <span data-i18n="feat_kicker">Возможности</span></p>
+    <h2 data-i18n="feat_h2">Что внутри — без маркетинга</h2>
+
+    <div class="feat rise"><span class="no">/01</span><div>
+      <h3 data-i18n="feat1_h">Мониторинг железа</h3>
+      <p data-i18n="feat1_p">Загрузка и температуры CPU/GPU, память, диски, вентиляторы, сеть — с историей за 24 часа, прогнозом перегрева и выгрузкой отчётов.</p></div></div>
+    <div class="feat rise"><span class="no">/02</span><div>
+      <h3 data-i18n="feat2_h">Очистка и ускорение</h3>
+      <p data-i18n="feat2_p">Временные файлы, кэши, автозагрузка, глубокая доочистка хвостов удалённых программ. Плюс освобождение RAM и сброс DNS одной кнопкой.</p></div></div>
+    <div class="feat rise"><span class="no">/03</span><div>
+      <h3 data-i18n="feat3_h">Игровой режим</h3>
+      <p data-i18n="feat3_p">Профили под каждую игру: убрать лишнее, выставить приоритеты, план питания, закрыть браузеры. Определяет установленные игры сам.</p></div></div>
+    <div class="feat rise"><span class="no">/04</span><div>
+      <h3 data-i18n="feat4_h">Безопасность и порядок</h3>
+      <p data-i18n="feat4_p">Шифрование файлов, менеджер паролей, родительский контроль сайтов, сканер базовой защиты с экспортом отчёта для проверок.</p></div></div>
+    <div class="feat rise"><span class="no">/05</span><div>
+      <h3 data-i18n="feat5_h">Сеть</h3>
+      <p data-i18n="feat5_p">Диспетчер соединений, DNS-утилиты, редактор hosts, сканер портов, Wake-on-LAN и тест скорости без сторонних сервисов.</p></div></div>
+    <div class="feat rise"><span class="no">/06</span><div>
+      <h3 data-i18n="feat6_h">Telegram-пульт без облака</h3>
+      <p data-i18n="feat6_p">Живой экран, файлы, команды, мышь и клавиатура — через туннель с адресом-одноразовкой. Пульт поднимается на самом ПК и слушает только 127.0.0.1, если ты не включаешь LAN.</p></div></div>
+  </section>
+
+  <!-- СИМУЛЯТОР -->
+  <section class="sec" id="try">
+    <p class="kicker"><i>02</i> — <span data-i18n="sim_kicker">Интерактивно</span></p>
+    <h2 data-i18n="sim_h2">Тыкай — это реальный интерфейс, только игрушечный</h2>
+    <p class="lede" data-i18n="sim_lede">Так же, как в приложении: пилюля перетекает, тумблеры не врут, а «мышка из интернета» требует подтверждения на самом ПК. Нажми кнопку симуляции удалённой сессии — и увидишь красную плашку доверия.</p>
+
+    <div class="sim rise">
+      <div class="simbar"><span class="dotrow"><i></i><i></i><i></i></span><span>systemguard — демо-оболочка (данные фиктивные)</span></div>
+      <div class="simbody">
+        <div class="rail" role="tablist">
+          <button class="on" data-scr="dash" data-i18n="sim_rail1">Монитор</button>
+          <button data-scr="remote" data-i18n="sim_rail2">Пульт</button>
+          <button data-scr="license" data-i18n="sim_rail3">Лицензия</button>
+        </div>
+        <div class="scr">
+
+          <div class="view on" id="scr-dash">
+            <div class="tabs" id="rangeTabs"><span class="pill"></span>
+              <button class="act" data-i18n="sim_t1">24 часа</button>
+              <button data-i18n="sim_t2">7 дней</button>
+              <button data-i18n="sim_t3">30 дней</button>
+            </div>
+            <div class="tiles">
+              <div class="tile"><span>CPU</span><b><span id="vCpu">21</span> <i>%</i></b>
+                <div class="gline"><svg viewBox="0 0 200 34" preserveAspectRatio="none"><polyline class="spark" id="sCpu" points=""></polyline></svg></div>
+                <div class="pbar"><i id="pCpu"></i></div></div>
+              <div class="tile"><span>GPU</span><b><span id="vGpu">17</span> <i>%</i></b>
+                <div class="gline"><svg viewBox="0 0 200 34" preserveAspectRatio="none"><polyline class="spark2" id="sGpu" points=""></polyline></svg></div>
+                <div class="pbar"><i id="pGpu"></i></div></div>
+              <div class="tile"><span data-i18n="sim_mem">Память</span><b><span id="vRam">72</span> <i>%</i></b>
+                <div class="pbar"><i id="pRam"></i></div></div>
+              <div class="tile"><span data-i18n="sim_net">Сеть</span><b><span id="vNet">2.4</span> <i>Mbps</i></b>
+                <div class="pbar"><i id="pNet"></i></div></div>
+            </div>
+            <p class="note-lock mono" style="color:var(--faint);margin-top:14px" data-i18n="sim_dash_note">готов · прогноз: сбор данных · аномалий за 24ч: нет</p>
+          </div>
+
+          <div class="view" id="scr-remote">
+            <div class="banner" id="liveBanner"><i class="bl"></i><span data-i18n="sim_banner">Активно удалённое управление: 1 (Telegram)</span></div>
+            <div class="sw"><div><strong data-i18n="sim_sw1">Пульт (HTTP-консоль)</strong><p data-i18n="sim_sw1p">Слушает только 127.0.0.1; снаружи — через туннель</p></div><button class="tgl" aria-label="toggle"></button></div>
+            <div class="sw"><div><strong data-i18n="sim_sw2">Доступ из локальной сети</strong><p data-i18n="sim_sw2p">Позволяет открыть пульт другим машинам в Wi-Fi</p></div><button class="tgl" aria-label="toggle"></button></div>
+            <div class="sw"><div><strong data-i18n="sim_sw3">Удалённые мышь и клавиатура</strong><p data-i18n="sim_sw3p">Включается только здесь, на самом ПК</p></div><button class="tgl lock" aria-label="toggle"></button></div>
+            <div class="sw"><div><strong data-i18n="sim_sw4">Команды (cmd) из чата</strong><p data-i18n="sim_sw4p">Самая опасная кнопка. Тоже только локально</p></div><button class="tgl lock" aria-label="toggle"></button></div>
+            <p class="note-lock" id="lockNote" style="display:none">⛔ <span data-i18n="sim_lock">В демо это выключено по-настоящему: в продукте такие тумблеры включаются только руками на машине, и политика организации может их запретить, но никогда — включить.</span></p>
+            <div class="btnrow" style="margin-top:16px">
+              <button class="btn btn-sm" id="fakeSession" data-i18n="sim_btn1">Симулировать удалённое действие</button>
+              <button class="btn ghost btn-sm" id="endSession" data-i18n="sim_btn2">Завершить сессию</button>
+            </div>
+          </div>
+
+          <div class="view" id="scr-license">
+            <p class="small mono" style="margin-top:0" data-i18n="sim_acc">Аккаунт (HWID): **** **** **** **** — привязка к этому ПК</p>
+            <div class="buygrid" id="planChips">
+              <button class="chip" data-plan="0" data-i18n="sim_c1">Free</button>
+              <button class="chip" data-plan="300" data-i18n="sim_c2">Pro / месяц</button>
+              <button class="chip on" data-plan="1800" data-i18n="sim_c3">Pro / год</button>
+              <button class="chip" data-plan="3000" data-i18n="sim_c4">Pro / навсегда</button>
+              <button class="chip" data-plan="3200" data-i18n="sim_c5">Enterprise</button>
+            </div>
+            <div class="plan"><div><b id="selPlan">Pro / год</b><em data-i18n="sim_up">Апгрейд Enterprise — на том же аккаунте, прежний ключ отзывается сервером</em></div><span id="selPrice">1800★</span></div>
+            <p class="small" data-i18n="sim_note">Ключ подписывается ECDSA P-256 и привязывается к HWID. Подделать офлайн-активацию нельзя: файл лицензии — всего лишь кэш, перечитываемый по подписи.</p>
+            <button class="btn btn-sm" id="demoBuy" data-i18n="sim_buy">Как это выглядит при покупке</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАНЫ -->
+  <section class="sec" id="screens">
+    <p class="kicker"><i>03</i> — <span data-i18n="gal_kicker">Экраны</span></p>
+    <h2 data-i18n="gal_h2">Как это выглядит на живом железе</h2>
+    <div class="gal">
+      <figure class="rise" data-full="img/dashboard-dark.png"><img src="img/dashboard-dark.png" alt="Тёмная тема: дашборд мониторинга" data-i18n-alt="gal_a1"><figcaption>dark / monitoring</figcaption></figure>
+      <figure class="rise" data-full="img/dashboard-light.png"><img src="img/dashboard-light.png" alt="Светлая тема: тот же дашборд" data-i18n-alt="gal_a2"><figcaption>light / monitoring</figcaption></figure>
+      <figure class="rise" data-full="img/console.png"><img src="img/console.png" alt="Веб-пульт на телефоне" data-i18n-alt="gal_a3"><figcaption>pwa / remote console</figcaption></figure>
+      <figure class="rise" data-full="img/shop.png"><img src="img/shop.png" alt="Экран лицензии и покупки в приложении" data-i18n-alt="gal_a4"><figcaption>license / in-app purchase</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ЦЕНЫ -->
+  <section class="sec" id="pricing">
+    <p class="kicker"><i>04</i> — <span data-i18n="pr_kicker">Цены</span></p>
+    <h2 data-i18n="pr_h2">Купить — прямо в приложении</h2>
+    <div class="shop">
+      <div>
+        <div class="prow"><div><b data-i18n="pl0_h">Free</b><em data-i18n="pl0_p">Мониторинг, базовая очистка, процессы, автозагрузка, Defender-скан</em></div><span class="price">0</span><button class="btn ghost btn-sm" onclick="document.getElementById('try').scrollIntoView()" data-i18n="pl_go">Тариф в силе</button></div>
+        <div class="prow"><div><b data-i18n="pl1_h">Pro · месяц</b><em data-i18n="pl1_p">Все Pro-функции на 30 дней — чтобы пощупать</em></div><span class="price">300★</span><button class="btn btn-sm buy" data-plan="Pro Monthly · 300★" data-i18n="pl_buy">Купить</button></div>
+        <div class="prow"><div><b data-i18n="pl2_h">Pro · год<span class="badge" data-i18n="pl_hit">хит</span></b><em data-i18n="pl2_p">Год Pro. Выгоднее помесечно почти вдвое</em></div><span class="price">1800★</span><button class="btn btn-sm buy" data-plan="Pro Yearly · 1800★" data-i18n="pl_buy2">Купить</button></div>
+        <div class="prow"><div><b data-i18n="pl3_h">Pro · навсегда</b><em data-i18n="pl3_p">Один платёж — Pro бессрочно и все будущие обновления</em></div><span class="price">3000★</span><button class="btn btn-sm buy" data-plan="Pro Lifetime · 3000★" data-i18n="pl_buy3">Купить</button></div>
+        <div class="prow"><div><b data-i18n="pl4_h">Enterprise · год</b><em data-i18n="pl4_p">Политики организации, приоритет поддержки. Апгрейд с Pro — без потери аккаунта</em></div><span class="price">3200★</span><button class="btn btn-sm buy" data-plan="Enterprise Yearly · 3200★" data-i18n="pl_buy4">Купить</button></div>
+        <p class="note" data-i18n="pr_note">★ — Telegram Stars. Для организаций РБ карточную оплату (ЕРИП/Расчёт) подключим через юрлицо-резидента ПВТ — сейчас она в дороге.</p>
+      </div>
+      <div class="win" style="transform:none">
+        <div class="bar"><i></i><i></i><i></i><span>license view</span></div>
+        <img src="img/shop.png" alt="Экран лицензии приложения с тарифами" data-i18n-alt="pr_img_alt">
+      </div>
+    </div>
+  </section>
+
+  <!-- БЕЗОПАСНОСТЬ -->
+  <section class="sec">
+    <p class="kicker"><i>05</i> — <span data-i18n="sec_kicker">Безопасность</span></p>
+    <h2 data-i18n="sec_h2">Проверяемое, а не «доверьтесь»</h2>
+    <div class="feat" style="border-bottom:0">
+      <span class="no">/01</span><div><h3 data-i18n="sec1_h">Лицензии и обновления — подписанные</h3>
+      <p data-i18n="sec1_p">ECDSA P-256 для ключей и отдельная подпись фид-файла обновлений: SHA-256 + подпись проверяются до запуска установщика. Публичный ключ — на <a href="security.html" data-i18n="sec_link">странице безопасности</a>.</p></div></div>
+    <div class="feat" style="border-bottom:0">
+      <span class="no">/02</span><div><h3 data-i18n="sec2_h">Секреты не лежат открыто</h3>
+      <p data-i18n="sec2_p">Файл лицензии, хранилище паролей, аккаунт и токены — DPAPI текущего пользователя + AES-GCM. Старые незащищённые форматы читаются только ради миграции.</p></div></div>
+    <div class="feat" style="border-bottom:0">
+      <span class="no">/03</span><div><h3 data-i18n="sec3_h">Прозрачный пульт</h3>
+      <p data-i18n="sec3_p">Активная удалённая сессия — красная плашка на экране ПК, каждое опасное действие — в аудит-журнал. Политика организации умеет только запрещать, не включать.</p></div></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <p class="kicker"><i>06</i> — <span data-i18n="faq_kicker">Вопросы</span></p>
+    <h2>FAQ</h2>
+    <details><summary data-i18n="q1">Почему SmartScreen ворчит на установщик?</summary><p data-i18n="a1">Пока нет платного кодового сертификата. Репа подписи набирается временем; если предупреждение осталось на свежем релизе — напиши нам.</p></details>
+    <details><summary data-i18n="q2">Нужно ли приложение на телефон?</summary><p data-i18n="a2">Нет. Пульт — это WebApp внутри чата с ботом плюс обычная страница в браузере того же Wi-Fi.</p></details>
+    <details><summary data-i18n="q3">Куда уходят мои данные?</summary><p data-i18n="a3">Никуда. Для активации сервер видит HWID, план и статус — и ничего больше. Телеметрия выключается совсем.</p></details>
+    <details><summary data-i18n="q4">Что если перейти с Pro на Enterprise?</summary><p data-i18n="a4">Это тот же аккаунт (HWID). Enterprise-ключ выпускается поверх, прежний Pro-ключ сервер сам отзывает.</p></details>
+    <details><summary data-i18n="q5">Может ли админ организации включить мне мышь удалённо?</summary><p data-i18n="a5">Нет. Политика умеет только запрещать. Разрешение опасных кнопок — исключительная воля того, кто сидит за ПК.</p></details>
+  </section>
+
+  <section class="end">
+    <h2 data-i18n="cta_h">Поставь Windows под локальный контроль</h2>
+    <div class="btnrow" style="justify-content:center">
+      <a class="btn" href="https://github.com/Marik1337leet/SystemGuard-Releases/releases/latest" data-i18n="cta_b">Скачать SystemGuard</a>
+      <a class="btn ghost" href="downloads.html" data-i18n="cta_b2">Проверить SHA-256</a>
+    </div>
+    <p class="small mono" style="margin-top:18px">v2.2.6 · Windows 10/11 x64 · 16 МБ · <a href="https://github.com/Marik1337leet/SystemGuard-Releases/releases" data-i18n="cta_ch">changelog</a></p>
+  </section>
+
+</main>
+
+<footer><div class="wrap footin">
+  <span>© 2026 SystemGuard</span>
+  <span>
+    <a href="downloads.html" data-i18n="f_dl">Скачать</a> ·
+    <a href="security.html" data-i18n="nav_security">Безопасность</a> ·
+    <a href="privacy.html" data-i18n="f_privacy">Приватность</a> ·
+    <a href="eula.html" data-i18n="f_eula">Лицензия (EULA)</a> ·
+    <a href="refunds.html" data-i18n="nav_refunds">Возвраты</a> ·
+    <a href="offering.html" data-i18n="nav_offering">Оферта</a> ·
+    <a href="b2g.html" data-i18n="nav_b2g">Организациям</a> ·
+    <a href="https://t.me/mattrix_solution" data-i18n="f_support">поддержка</a>
+  </span>
+</div></footer>
+
+<div class="veil" id="lb"><div class="pane"><button class="x" onclick="document.getElementById('lb').classList.remove('open')">×</button><img id="lbimg" src="" alt=""></div></div>
+
+<div class="veil" id="shop"><div class="pane">
+  <button class="x" onclick="document.getElementById('shop').classList.remove('open')">×</button>
+  <h3 style="margin-top:0" data-i18n="m_h">Как купить лицензию</h3>
+  <p class="mono small" id="mPlan" style="color:var(--acc)"></p>
+  <ol>
+    <li data-i18n="m_1">Открой SystemGuard на своём Windows-ПК</li>
+    <li data-i18n="m_2">Настройки → Лицензия → выбери тариф и «Купить в приложении»</li>
+    <li data-i18n="m_3">Оплата Telegram Stars (или крипта) — чек и ключ приходят автоматически</li>
+    <li data-i18n="m_4">Ключ привязывается к HWID этого ПК; при переезде на другую машину — перенос через поддержку</li>
+  </ol>
+  <p class="note" data-i18n="m_n">Аккаунт = машина: история лицензий, апгрейд Pro→Enterprise и отзыв старого ключа уже вшиты в модель. Быстрее всего — просто запустить приложение.</p>
+</div></div>
+
+<script src="app.js"></script>
+</body>
+</html>

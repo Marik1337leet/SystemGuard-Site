@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SystemGuard — скачать (SHA-256, changelog)</title>
+<meta name="description" content="Последний установщик SystemGuard с контрольной суммой SHA-256 и списком изменений.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111827'/><text x='32' y='42' font-size='28' text-anchor='middle' fill='%2322d3ee' font-family='Arial Black'>S</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+  <a class="logo" href="index.html">SYSTEM<b>GUARD</b></a>
+  <nav class="tn">
+    <a href="index.html#features" data-i18n="nav_features">Возможности</a>
+    <a href="index.html#pricing" data-i18n="nav_pricing">Цены</a>
+    <a href="security.html" data-i18n="nav_security">Безопасность</a>
+    <a href="downloads.html" data-i18n="nav_download">Скачать</a>
+  </nav>
+  <button class="thr" id="theme" aria-label="theme">◐</button>
+  <button class="lang" id="lang">EN</button>
+</div></header>
+
+<main class="page">
+  <section class="hero hero-sm">
+    <h1><span data-i18n="dl_h1a">Скачать</span> <b data-i18n="dl_h1b">проверяемо</b></h1>
+    <p class="lead" data-i18n="dl_lead">Загрузите установщик из официального GitHub-релиза и сверьте SHA-256 — так же его проверяет и встроенный автообновлятор: хеш отдаёт сам GitHub (field <code>digest</code>), подпись обновлений — ECDSA P-256.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="dl_latest">Последний релиз</h2>
+    <div id="rel" class="mono-block" data-i18n="dl_loading">Загрузка с api.github.com…</div>
+    <p class="note" data-i18n="dl_api_note">Если блок не загрузился — лимит GitHub API (60 запросов/час на IP) или офлайн. Прямая ссылка на релиз: <a href="https://github.com/Marik1337leet/SystemGuard-Releases/releases/latest">SystemGuard-Releases/releases/latest</a></p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="dl_verify_h">Как проверить скачанный файл</h2>
+    <ol class="steps">
+      <li><b>PowerShell:</b> <code>(Get-FileHash SystemGuard-Setup-2.2.6.exe -Algorithm SHA256).Hash</code></li>
+      <li><b>cmd:</b> <code>certutil -sha256 SystemGuard-Setup-2.2.6.exe</code></li>
+      <li data-i18n="dl_verify_3">Сверьте с digest above (регистр букв не важен, пробелов — нет).</li>
+    </ol>
+    <p class="note" data-i18n="dl_verify_note">Совпало — файл подлинный. Автообновление в приложении проверяет хеш и ECDSA-подпись до запуска установщика.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="dl_req_h">Требования</h2>
+    <ul class="ticks">
+      <li>Windows 10 1809+ / Windows 11, x64</li>
+      <li>.NET 10 Desktop Runtime <span data-i18n="dl_or">или встроенный standalone-установщик</span></li>
+      <li data-i18n="dl_req3">~150 МБ на диске, админ-права — только для установщика</li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="wrap footin">
+  <span>© 2026 SystemGuard · <a href="https://t.me/mattrix_solution" data-i18n="f_support">поддержка</a></span>
+  <span><a href="privacy.html" data-i18n="f_privacy">Приватность</a> · <a href="eula.html" data-i18n="f_eula">Лицензия (EULA)</a> · <a href="security.html" data-i18n="nav_security">Безопасность</a></span>
+</div></footer>
+
+<script src="app.js"></script>
+<script>
+// Живой latest-release с нулевой инфраструктурой: GitHub REST + digest ассетов.
+(function () {
+  "use strict";
+  var API = "https://api.github.com/repos/Marik1337leet/SystemGuard-Releases/releases/latest";
+  function esc(s) { var d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+  fetch(API, { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (rel) {
+      var h = [];
+      h.push("<b>" + esc(rel.name || rel.tag_name) + "</b> · " + (rel.published_at || "").slice(0, 10));
+      (rel.assets || []).forEach(function (a) {
+        var mb = (a.size / 1048576).toFixed(1);
+        var dg = (a.digest || "").replace("sha256:", "");
+        h.push('<p><a class="btn btn-primary btn-sm" href="' + esc(a.browser_download_url) + '">⬇ ' + esc(a.name) + "</a> " + mb + " MB</p>");
+        if (dg) h.push('<p class="sha">SHA-256: <code>' + esc(dg.toLowerCase()) + "</code></p>");
+      });
+      if (rel.body) h.push('<div class="changelog"><h3>Changelog</h3>' + esc(rel.body).replace(/\n/g, "<br>") + "</div>");
+      document.getElementById("rel").innerHTML = h.join("");
+    })
+    .catch(function (e) {
+      document.getElementById("rel").innerHTML =
+        "<span data-i18n-failed>⚠ " + esc(String(e.message || e)) + "</span>";
+    });
+})();
+</script>
+</body>
+</html>

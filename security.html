@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SystemGuard — безопасность и disclosure</title>
+<meta name="description" content="Модель угроз, подписанные обновления, публичный ECDSA-ключ, политика раскрытия уязвимостей.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23111827'/><text x='32' y='42' font-size='28' text-anchor='middle' fill='%2322d3ee' font-family='Arial Black'>S</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+  <a class="logo" href="index.html">SYSTEM<b>GUARD</b></a>
+  <nav class="tn">
+    <a href="index.html#features" data-i18n="nav_features">Возможности</a>
+    <a href="downloads.html" data-i18n="nav_download">Скачать</a>
+    <a href="security.html" data-i18n="nav_security">Безопасность</a>
+    <a href="privacy.html" data-i18n="f_privacy">Приватность</a>
+  </nav>
+  <button class="thr" id="theme" aria-label="theme">◐</button>
+  <button class="lang" id="lang">EN</button>
+</div></header>
+
+<main class="page">
+  <section class="hero hero-sm">
+    <h1><span data-i18n="sec_h1a">Безопасность</span> <b data-i18n="sec_h1b">без «доверьтесь нам»</b></h1>
+    <p class="lead" data-i18n="sec_lead">Здесь — всё, что нужно проверить аудитору: модель угроз, криптография релиза и раскрытия уязвимостей.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="sec_threat_h">Модель угроз и границы</h2>
+    <ul class="ticks">
+      <li data-i18n="sec_t1">Пульт по умолчанию слушает только 127.0.0.1; доступ из LAN включается вручную на самом ПК.</li>
+      <li data-i18n="sec_t2">Мышь, клавиатура, shell и LAN — отдельные рубильники; включаются только локально, выключаются мгновенно.</li>
+      <li data-i18n="sec_t3">Разблокировка экрана удалённо — только через Telegram-канал бота; токен никогда не попадает в чат.</li>
+      <li data-i18n="sec_t4">Каждое опасное remote-действие — в audit.jsonl; активная сессия показана красной плашкой на экране.</li>
+      <li data-i18n="sec_t5">Мы не собираем телеметрию сверх включённого вами; сервер лицензий видит только HWID, план и статус.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="sec_crypto_h">Криптография продукта</h2>
+    <ul class="ticks">
+      <li data-i18n="sec_c1"><b>Лицензии:</b> ECDSA P-256 (формат SG2), серверная выдача, привязка к HWID; offline-подпись подделать нельзя.</li>
+      <li data-i18n="sec_c2"><b>Обновления:</b> фид требует SHA-256 + ECDSA-подпись хеша; хосты фида — allowlist; GitHub-путь проверяет digest API.</li>
+      <li data-i18n="sec_c3"><b>Секреты на диске:</b> license.dat / vault.dat / account.dat / приватные токены — DPAPI CurrentUser + AES-GCM.</li>
+    </ul>
+    <h3 data-i18n="sec_pubkey_h">Публичный ключ подписи (SPKI, P-256)</h3>
+    <p class="mono-block sha" id="spki">MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZtOTq2ueyOH/Nk0JpyxDOyzriwRiHPcId0zM/iETzmUmajkqYKThMNBFczYsiGItjyaZRBtHjDLU7HDppUIFFg==</p>
+    <p class="note" data-i18n="sec_pubkey_note">Этот же ключ вшит в приложение (LicenseService). Ключевая пара выпущена 07.12.2026; прежняя пара не использовалась для продажи ключей.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="disc_h">Раскрытие уязвимостей</h2>
+    <ol class="steps">
+      <li data-i18n="disc_1">Напишите на <a href="mailto:security@mattrixguard.ru">security@mattrixguard.ru</a> (PGP — по запросу). Первый ответ — 72 часа.</li>
+      <li data-i18n="disc_2">Не публикуйте детали до патча; координируем окно — 30 дней максимум.</li>
+      <li data-i18n="disc_3">За подтверждённые находки — благодарность в release notes и Pro-лицензия (bug bounty деньгами пока не выплачиваем — продуктовый студия-режим).</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="known_h">Известные ограничения (честно)</h2>
+    <ul class="ticks">
+      <li data-i18n="k1">Установщик без Authenticode — SmartScreen предупреждает до набора репутации подписи.</li>
+      <li data-i18n="k2">Статический rate-limit пульта считается по IP (для loopback-десктопа корректно).</li>
+      <li data-i18n="k3">Кастомная палитра тем форсирует тёмный вариант темы.</li>
+    </ul>
+    <p class="note" data-i18n="known_note">Список живёт в репозитории и обновляется каждый релиз.</p>
+  </section>
+</main>
+
+<footer><div class="wrap footin">
+  <span>© 2026 SystemGuard · <a href="https://t.me/mattrix_solution" data-i18n="f_support">поддержка</a></span>
+  <span><a href="privacy.html" data-i18n="f_privacy">Приватность</a> · <a href="eula.html" data-i18n="f_eula">Лицензия (EULA)</a> · <a href="downloads.html" data-i18n="nav_download">Скачать</a></span>
+</div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>

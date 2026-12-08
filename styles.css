@@ -1,0 +1,215 @@
+/* SystemGuard — «инженерный журнал»: минимум глянца, максимум правды.
+   Тема: ванильная по prefers-color-scheme, переключается кнопкой (data-theme). */
+
+:root{
+  --bg:#f6f6f4; --paper:#ffffff; --ink:#141416; --dim:#5f6068; --faint:#9b9ca6;
+  --line:#d9d9d4; --line2:#e8e8e4; --acc:#a13a6b; --accsoft:#f3e2ea; --good:#1f7d55; --bad:#c23a52; --warn:#a06a10;
+  --code:"Cascadia Mono",Consolas,monospace;
+  --sans:system-ui,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0a0a0e; --paper:#111118; --ink:#e9e8ef; --dim:#9a99a8; --faint:#5d5c6a;
+  --line:#23222e; --line2:#1a1926; --acc:#c96c9e; --accsoft:#2a1a26; --good:#34d399; --bad:#fb7185; --warn:#fbbf24;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;
+     transition:background .35s ease,color .35s ease}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--code)}
+
+/* ── шапка ── */
+header.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:50}
+.topin{display:flex;align-items:center;gap:18px;height:56px}
+.logo{font-family:var(--code);font-weight:700;letter-spacing:.06em;font-size:14px;color:var(--ink);white-space:nowrap}
+.logo b{color:var(--acc)}
+.logo:hover{text-decoration:none}
+nav.tn{display:flex;gap:16px;font-size:13.5px;color:var(--dim);margin-left:auto;flex-wrap:wrap}
+nav.tn a{color:inherit}
+nav.tn a:hover{color:var(--ink);text-decoration:none}
+.thr{width:34px;height:30px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);cursor:pointer;font-size:14px;line-height:1}
+.lang{border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--dim);font-family:var(--code);font-size:12px;padding:6px 9px;cursor:pointer}
+.lang:hover,.thr:hover{border-color:var(--acc);color:var(--ink)}
+
+/* ── типографика секций ── */
+.sec{padding:72px 0 56px;border-bottom:1px dashed var(--line)}
+.kicker{font-family:var(--code);font-size:12px;color:var(--faint);letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+.kicker i{font-style:normal;color:var(--acc)}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.04;letter-spacing:-.02em;margin:0 0 18px;font-weight:800}
+h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.01em;margin:0 0 20px;font-weight:750}
+.lede{font-size:18px;color:var(--dim);max-width:56ch;margin:0 0 26px}
+.small{font-size:13px;color:var(--faint)}
+
+/* ── герой ── */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding:64px 0 56px}
+.hero .lede{margin-bottom:30px}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:var(--bg);
+     padding:12px 20px;border-radius:8px;font-weight:650;font-size:15px;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.14)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+.hero .facts{margin-top:26px;font-family:var(--code);font-size:12.5px;color:var(--faint)}
+.hero .facts span+span::before{content:"·";margin:0 8px}
+
+/* окно-скриншот в «рамке приложения» */
+.win{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);
+     box-shadow:0 20px 50px -18px rgba(0,0,0,.35);transform:perspective(1200px) rotateY(-4deg) rotateX(2deg);transition:transform .5s ease}
+.win:hover{transform:perspective(1200px) rotateY(0deg) rotateX(0deg)}
+.win .bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line2);background:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:var(--line);display:inline-block}
+.win .bar i:nth-child(2){background:var(--warn);opacity:.5}.win .bar i:nth-child(3){background:var(--good);opacity:.5}
+.win .bar span{margin-left:8px;font-family:var(--code);font-size:11px;color:var(--faint)}
+.win img{display:block;width:100%}
+@media (max-width:840px){.hero{grid-template-columns:1fr}.win{transform:none}}
+
+/* ── строка фактов ── */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line)}
+.strip div{padding:26px 18px;border-right:1px solid var(--line2)}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font-family:var(--code);font-size:clamp(22px,3vw,32px);font-weight:600;letter-spacing:-.01em}
+.strip b em{font-style:normal;color:var(--acc);font-size:.7em}
+.strip span{font-size:12.5px;color:var(--faint)}
+@media (max-width:840px){.strip{grid-template-columns:1fr 1fr}}
+
+/* ── возможности: редакционный список ── */
+.feat{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line2)}
+.feat:last-child{border-bottom:0}
+.feat .no{font-family:var(--code);color:var(--faint);font-size:13px;padding-top:4px}
+.feat h3{margin:0 0 4px;font-size:18px}
+.feat p{margin:0;color:var(--dim);font-size:15px;max-width:70ch}
+.feat:hover .no{color:var(--acc)}
+
+/* ── симулятор ── */
+.sim{border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden;box-shadow:0 24px 60px -24px rgba(0,0,0,.3)}
+.simbar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line2);font-family:var(--code);font-size:11px;color:var(--faint)}
+.simbar .dotrow{display:flex;gap:5px}.simbar i{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
+.simbody{display:grid;grid-template-columns:74px 1fr;min-height:430px}
+.rail{border-right:1px solid var(--line2);padding:10px 8px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.rail button{font-family:var(--code);font-size:11px;padding:9px 4px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--dim);cursor:pointer}
+.rail button.on{background:var(--accsoft);border-color:var(--acc);color:var(--acc);font-weight:700}
+.rail button:hover:not(.on){border-color:var(--line);color:var(--ink)}
+.scr{padding:18px;position:relative}
+.scr .view{display:none;animation:rise .35s ease}
+.scr .view.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tabs{position:relative;display:grid;grid-auto-flow:column;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:4px;margin-bottom:18px}
+.tabs .pill{position:absolute;top:4px;left:4px;height:calc(100% - 8px);border-radius:9px;background:var(--ink);transition:left .32s cubic-bezier(.6,.2,.1,1),width .32s cubic-bezier(.6,.2,.1,1);pointer-events:none}
+.tabs button{position:relative;z-index:1;background:none;border:0;padding:8px 6px;font-size:12.5px;color:var(--dim);cursor:pointer;border-radius:9px;font-weight:600}
+.tabs button.act{color:var(--bg)}
+[data-theme="dark"] .tabs button.act{color:#0a0a0e}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:1px solid var(--line2);border-radius:10px;padding:14px;background:var(--bg)}
+.tile span{font-size:11px;font-family:var(--code);color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.tile b{display:block;font-size:26px;font-weight:750;margin-top:2px;font-variant-numeric:tabular-nums}
+.tile b i{font-style:normal;font-size:13px;color:var(--dim);font-weight:500}
+.gline{height:34px;margin-top:8px;overflow:hidden}
+.gline svg{width:100%;height:34px;display:block}
+.spark{stroke:var(--acc);stroke-width:2;fill:none;stroke-linecap:round;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--acc) 60%,transparent))}
+.spark2{stroke:var(--good);stroke-width:2;fill:none;stroke-linecap:round}
+.pbar{height:6px;border-radius:3px;background:var(--line2);overflow:hidden;margin-top:9px}
+.pbar i{display:block;height:100%;background:var(--acc);width:0%;transition:width .9s cubic-bezier(.4,0,.2,1)}
+.banner{display:none;align-items:center;gap:9px;border:1.5px solid var(--bad);border-radius:9px;padding:8px 12px;font-size:12.5px;margin:14px 0;color:var(--ink)}
+.banner.on{display:flex}
+.banner i.bl{width:8px;height:8px;border-radius:50%;background:var(--bad);animation:blink 1s infinite alternate}
+@keyframes blink{from{opacity:1}to{opacity:.25}}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2)}
+.sw:last-child{border-bottom:0}
+.sw div p{margin:2px 0 0;font-size:12px;color:var(--faint)}
+.sw div strong{font-size:14px}
+.tgl{position:relative;width:44px;height:24px;flex:0 0 auto;border-radius:12px;background:var(--line);border:0;cursor:pointer;transition:background .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.4);transition:left .22s cubic-bezier(.6,0,.2,1.4)}
+.tgl.on{background:var(--acc)}
+.tgl.on::after{left:23px}
+.note-lock{font-family:var(--code);font-size:11px;color:var(--warn);margin-top:12px}
+.buygrid{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:5px 12px;font-size:12.5px;cursor:pointer;color:var(--dim)}
+.chip.on{border-color:var(--acc);color:var(--acc);background:var(--accsoft);font-weight:650}
+.plan{border:1px solid var(--line2);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;align-items:center;background:var(--bg)}
+.plan b{font-size:14.5px}.plan span{font-family:var(--code);font-size:12.5px;color:var(--acc);white-space:nowrap}
+.plan em{font-style:normal;font-size:11.5px;color:var(--faint);display:block}
+
+/* ── галерея ── */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gal figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);cursor:zoom-in;transition:transform .25s ease,box-shadow .25s ease}
+.gal figure:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.gal img{display:block;width:100%}
+.gal figcaption{padding:10px 12px;font-family:var(--code);font-size:11.5px;color:var(--faint);border-top:1px solid var(--line2)}
+@media (max-width:840px){.gal{grid-template-columns:1fr}}
+
+/* ── магазин ── */
+.shop{display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
+.prow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line2);border-radius:10px;background:var(--paper);margin-bottom:10px;transition:border-color .2s}
+.prow:hover{border-color:var(--acc)}
+.prow b{font-size:15px}.prow em{font-style:normal;display:block;font-size:12px;color:var(--faint)}
+.prow .price{font-family:var(--code);font-size:14px;color:var(--acc);font-weight:600;white-space:nowrap}
+.prow .usd{font-size:11px;color:var(--faint);font-family:var(--code)}
+.badge{font-family:var(--code);font-size:10px;border:1px solid var(--acc);color:var(--acc);border-radius:4px;padding:1px 5px;margin-left:8px;vertical-align:2px}
+@media (max-width:840px){.shop{grid-template-columns:1fr}}
+
+/* ── faq ── */
+details{border-bottom:1px solid var(--line2);padding:0 0 2px}
+summary{cursor:pointer;padding:16px 0;font-weight:650;list-style:none;display:flex;gap:12px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:var(--code);color:var(--acc);font-size:18px;line-height:1}
+details[open] summary::before{content:"–"}
+details p{margin:0 0 16px;color:var(--dim);font-size:15px;max-width:76ch}
+
+/* ── финальный блок и подвал ── */
+.end{padding:80px 0;text-align:center}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--faint)}
+.footin{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.footin a{color:var(--faint)}.footin a:hover{color:var(--ink)}
+
+/* ── модалки (lightbox + покупка) ── */
+.veil{position:fixed;inset:0;background:rgba(5,5,10,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:90;padding:20px}
+.veil.open{display:flex;animation:fadein .22s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.veil .pane{background:var(--paper);border:1px solid var(--line);border-radius:14px;max-width:640px;width:100%;padding:26px;position:relative;max-height:88vh;overflow:auto;animation:rise .25s ease}
+.veil .x{position:absolute;top:10px;right:14px;background:none;border:0;color:var(--faint);font-size:22px;cursor:pointer}
+.veil .x:hover{color:var(--ink)}
+.veil ol{color:var(--dim);font-size:14.5px}
+.veil img{width:100%;display:block;border-radius:8px}
+
+/* ── появление при скролле ── */
+.rise{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rise{transition:none;opacity:1;transform:none}.win,.simbar,.tabs .pill{transition:none !important}}
+
+/* ── подстраницы (общие классы) ── */
+.page{max-width:880px;margin:0 auto;padding:10px 22px 60px}
+.page h2{font-size:22px}
+.card{border:1px solid var(--line2);border-radius:12px;background:var(--paper);padding:22px;margin:18px 0}
+.mono-block{font-family:var(--code);font-size:13px;color:var(--dim);background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;line-height:1.7;word-break:break-word}
+.sha{word-break:break-all;font-size:12px}
+.sha code{color:var(--acc)}
+.steps{margin:12px 0;padding-left:22px;color:var(--dim);font-size:14.5px}
+.steps li{margin:8px 0}
+.steps code{font-family:var(--code);font-size:12.5px;color:var(--ink);background:var(--bg);padding:2px 6px;border-radius:6px}
+.changelog{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);color:var(--dim);font-size:13.5px;line-height:1.65}
+.btn-sm{padding:8px 14px !important;font-size:13px !important}
+.ticks{list-style:none;padding:0;margin:14px 0;color:var(--dim);font-size:14.5px}
+.ticks li{margin:9px 0;padding-left:24px;position:relative}
+.ticks li::before{content:"—";position:absolute;left:0;color:var(--acc);font-family:var(--code)}
+.note{font-size:12.5px;color:var(--faint);margin-top:14px}
+h3{font-size:15px;margin:18px 0 6px;color:var(--dim)}
+
+/* подстраницы: мелочи */
+.hero-sm{display:block;padding:48px 0 8px}
+.hero-sm h1{font-size:clamp(28px,4vw,42px)}
+.legal{max-width:760px;margin:0 auto;padding:28px 22px 90px;font-size:15.5px;color:var(--dim)}
+.legal h1{font-size:30px;color:var(--ink)}
+.legal h2{font-size:19px;color:var(--ink);margin:34px 0 10px;border-top:1px solid var(--line2);padding-top:22px}
+.legal ul{padding-left:22px}
+.legal li{margin:8px 0}
+.legal p{margin:10px 0}
+.legal a{color:var(--acc)}
+.legal .mono, .legal p.mono{font-family:var(--code);font-size:12.5px;color:var(--faint)}
+.legal code{font-family:var(--code);background:var(--bg);border:1px solid var(--line2);padding:1px 6px;border-radius:6px;font-size:13px;color:var(--ink)}
+.topmin{display:flex;align-items:center;gap:10px;height:56px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.topmin .grow{flex:1}
